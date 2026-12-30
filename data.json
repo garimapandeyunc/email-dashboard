@@ -1,0 +1,306 @@
+{
+ "updated": "2026-12-30T07:00:00Z",
+ "source": "SMTP2GO uncmarketing (snapshot)",
+ "rows": [
+  {
+   "date": "2026-12-23",
+   "campaign": "There's an elf on your clients' shelf. It isn't friendly.",
+   "sent": 2854,
+   "delivered": 2781,
+   "opened": 1372,
+   "clicked": 1291,
+   "bounced": 23,
+   "rejected": 50
+  },
+  {
+   "date": "2026-12-24",
+   "campaign": "There's an elf on your clients' shelf. It isn't friendly.",
+   "sent": 52,
+   "delivered": 52,
+   "opened": 52,
+   "clicked": 1,
+   "bounced": 0,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-25",
+   "campaign": "There's an elf on your clients' shelf. It isn't friendly.",
+   "sent": 5,
+   "delivered": 5,
+   "opened": 5,
+   "clicked": 0,
+   "bounced": 0,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-26",
+   "campaign": "There's an elf on your clients' shelf. It isn't friendly.",
+   "sent": 15,
+   "delivered": 4,
+   "opened": 4,
+   "clicked": 0,
+   "bounced": 11,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-27",
+   "campaign": "There's an elf on your clients' shelf. It isn't friendly.",
+   "sent": 1,
+   "delivered": 1,
+   "opened": 1,
+   "clicked": 0,
+   "bounced": 0,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-28",
+   "campaign": "There's an elf on your clients' shelf. It isn't friendly.",
+   "sent": 14,
+   "delivered": 5,
+   "opened": 5,
+   "clicked": 0,
+   "bounced": 9,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-29",
+   "campaign": "There's an elf on your clients' shelf. It isn't friendly.",
+   "sent": 4,
+   "delivered": 4,
+   "opened": 4,
+   "clicked": 0,
+   "bounced": 0,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-30",
+   "campaign": "There's an elf on your clients' shelf. It isn't friendly.",
+   "sent": 4,
+   "delivered": 4,
+   "opened": 4,
+   "clicked": 0,
+   "bounced": 0,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-24",
+   "campaign": "The one client gift nobody else is sending.",
+   "sent": 1,
+   "delivered": 1,
+   "opened": 1,
+   "clicked": 0,
+   "bounced": 0,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-26",
+   "campaign": "The one client gift nobody else is sending.",
+   "sent": 1,
+   "delivered": 1,
+   "opened": 1,
+   "clicked": 0,
+   "bounced": 0,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-28",
+   "campaign": "The one client gift nobody else is sending.",
+   "sent": 1,
+   "delivered": 1,
+   "opened": 1,
+   "clicked": 0,
+   "bounced": 0,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-29",
+   "campaign": "The one client gift nobody else is sending.",
+   "sent": 1,
+   "delivered": 1,
+   "opened": 1,
+   "clicked": 0,
+   "bounced": 0,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-30",
+   "campaign": "The one client gift nobody else is sending.",
+   "sent": 1,
+   "delivered": 1,
+   "opened": 1,
+   "clicked": 0,
+   "bounced": 0,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-24",
+   "campaign": "Santa makes a list and checks it twice. So do data brokers.",
+   "sent": 1,
+   "delivered": 1,
+   "opened": 1,
+   "clicked": 0,
+   "bounced": 0,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-26",
+   "campaign": "Santa makes a list and checks it twice. So do data brokers.",
+   "sent": 1,
+   "delivered": 1,
+   "opened": 1,
+   "clicked": 0,
+   "bounced": 0,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-29",
+   "campaign": "Santa makes a list and checks it twice. So do data brokers.",
+   "sent": 1,
+   "delivered": 1,
+   "opened": 1,
+   "clicked": 0,
+   "bounced": 0,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-30",
+   "campaign": "Santa makes a list and checks it twice. So do data brokers.",
+   "sent": 1,
+   "delivered": 1,
+   "opened": 1,
+   "clicked": 0,
+   "bounced": 0,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-23",
+   "campaign": "Dear Santa, all I want for Christmas is your clients' home addresses",
+   "sent": 9,
+   "delivered": 5,
+   "opened": 5,
+   "clicked": 0,
+   "bounced": 4,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-24",
+   "campaign": "Dear Santa, all I want for Christmas is your clients' home addresses",
+   "sent": 8,
+   "delivered": 1,
+   "opened": 1,
+   "clicked": 0,
+   "bounced": 7,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-25",
+   "campaign": "Dear Santa, all I want for Christmas is your clients' home addresses",
+   "sent": 1,
+   "delivered": 0,
+   "opened": 0,
+   "clicked": 0,
+   "bounced": 1,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-26",
+   "campaign": "Dear Santa, all I want for Christmas is your clients' home addresses",
+   "sent": 3,
+   "delivered": 2,
+   "opened": 2,
+   "clicked": 0,
+   "bounced": 1,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-28",
+   "campaign": "Dear Santa, all I want for Christmas is your clients' home addresses",
+   "sent": 2,
+   "delivered": 2,
+   "opened": 2,
+   "clicked": 0,
+   "bounced": 0,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-29",
+   "campaign": "Dear Santa, all I want for Christmas is your clients' home addresses",
+   "sent": 3,
+   "delivered": 3,
+   "opened": 3,
+   "clicked": 0,
+   "bounced": 0,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-30",
+   "campaign": "Dear Santa, all I want for Christmas is your clients' home addresses",
+   "sent": 1,
+   "delivered": 1,
+   "opened": 1,
+   "clicked": 0,
+   "bounced": 0,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-23",
+   "campaign": "Most year-end gifts cost you money. This one adds revenue.",
+   "sent": 1,
+   "delivered": 1,
+   "opened": 1,
+   "clicked": 0,
+   "bounced": 0,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-24",
+   "campaign": "Most year-end gifts cost you money. This one adds revenue.",
+   "sent": 1,
+   "delivered": 1,
+   "opened": 1,
+   "clicked": 0,
+   "bounced": 0,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-26",
+   "campaign": "Most year-end gifts cost you money. This one adds revenue.",
+   "sent": 1,
+   "delivered": 1,
+   "opened": 1,
+   "clicked": 0,
+   "bounced": 0,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-28",
+   "campaign": "Most year-end gifts cost you money. This one adds revenue.",
+   "sent": 1,
+   "delivered": 1,
+   "opened": 1,
+   "clicked": 0,
+   "bounced": 0,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-29",
+   "campaign": "Most year-end gifts cost you money. This one adds revenue.",
+   "sent": 3,
+   "delivered": 3,
+   "opened": 3,
+   "clicked": 0,
+   "bounced": 0,
+   "rejected": 0
+  },
+  {
+   "date": "2026-12-30",
+   "campaign": "Most year-end gifts cost you money. This one adds revenue.",
+   "sent": 1,
+   "delivered": 1,
+   "opened": 1,
+   "clicked": 0,
+   "bounced": 0,
+   "rejected": 0
+  }
+ ]
+}
