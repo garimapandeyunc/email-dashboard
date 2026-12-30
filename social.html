@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Social performance</title>
+<style>
+:root{--p:#3B1D6E;--p2:#6a3fc4;--o:#F97316;--bg:#f6f3fc;--ink:#1d1230;--mut:#7d7392;--line:#ece6f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;font-size:15px}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+.bar0{background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar0 .w{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.logo i{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--o));display:inline-block}
+.nav{display:inline-flex;gap:4px;margin-right:auto}
+.nav a{font-size:14px;font-weight:600;color:var(--mut);text-decoration:none;padding:6px 12px;border-radius:10px}
+.nav a.on{background:var(--p);color:#fff}
+.seg{display:inline-flex;background:#fff;border-radius:12px;padding:3px;border:1px solid var(--line)}
+.seg button{border:0;background:none;font:inherit;font-size:13px;font-weight:500;color:var(--mut);padding:6px 12px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--p);color:#fff}
+.head{padding:28px 0 18px}.head h1{margin:0;font-size:30px;letter-spacing:-.025em}.head p{margin:6px 0 0;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.k{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(59,29,110,.05)}
+.k .c{font-size:12px;color:var(--mut);font-weight:600;letter-spacing:.02em}
+.k .n{font-size:30px;font-weight:700;letter-spacing:-.03em;margin-top:4px;font-variant-numeric:tabular-nums}
+.k.hl{background:linear-gradient(135deg,var(--p),#5a2fa8);color:#fff}.k.hl .c{color:#d9c9ff}
+h2{font-size:18px;letter-spacing:-.015em;margin:32px 0 10px;display:flex;align-items:baseline;gap:10px}
+h2 small{font-size:13px;font-weight:500;color:var(--mut)}
+.best{background:linear-gradient(135deg,#2c1352,var(--p) 50%,#7a43d6);color:#fff;border-radius:20px;padding:24px 26px;box-shadow:0 20px 40px -24px rgba(59,29,110,.6)}
+.best .t{font-size:12px;font-weight:700;letter-spacing:.08em;color:#d9c9ff}
+.best h3{margin:8px 0 16px;font-size:clamp(18px,2.6vw,24px);line-height:1.25;letter-spacing:-.015em}
+.best .row{display:flex;gap:28px;flex-wrap:wrap}.best .row b{display:block;font-size:30px;letter-spacing:-.03em}.best .row span{font-size:12px;color:#d9c9ff}
+.panel{background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(59,29,110,.05);overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:700px;font-variant-numeric:tabular-nums}
+th{font-size:12px;font-weight:600;color:var(--mut);text-align:right;padding:12px 14px;cursor:pointer;white-space:nowrap;user-select:none;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;width:46%}
+td{padding:12px 14px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
+tbody tr:first-child td{border-top:0}td:first-child{white-space:normal;font-weight:550;line-height:1.3}
+.rate{display:inline-grid;grid-template-columns:70px 40px;align-items:center;gap:8px}
+.rate i{display:block;height:6px;border-radius:99px;background:var(--line);position:relative;overflow:hidden}
+.rate i b{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,var(--p),var(--p2))}
+.chart{background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(59,29,110,.05);padding:18px 12px 6px;position:relative}
+.tip{position:absolute;top:8px;background:var(--ink);color:#fff;padding:5px 9px;border-radius:8px;font-size:12px;display:none;pointer-events:none;white-space:nowrap}
+.soon{background:#fff;border:1px dashed #C4B8E0;border-radius:16px;padding:18px 20px;color:var(--mut)}
+.soon b{color:var(--ink)}
+details{margin:28px 0 0;color:var(--mut);font-size:14px}summary{cursor:pointer;font-weight:600;color:var(--ink)}
+footer{padding:28px 0 56px;color:var(--mut);font-size:13px}
+</style></head><body>
+<div class="bar0"><div class="w"><div class="logo"><i></i>Performance</div>
+<nav class="nav"><a href="index.html">Email</a><a href="social.html" class="on">Social</a></nav>
+<div class="seg" id="seg" role="group" aria-label="Period"><button data-d="30">30 days</button><button data-d="90" aria-pressed="true">90 days</button><button data-d="0">All</button></div></div></div>
+<div class="w">
+<div class="head"><h1>Social media</h1><p id="sub">LinkedIn \u00b7 Uncompromized page</p></div>
+<div class="kpis" id="kpis"></div>
+<h2>Best post <small id="bsub"></small></h2><div class="best" id="best"></div>
+<h2>All posts <small id="cnt"></small></h2>
+<div class="panel"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+<h2>Impressions by post</h2><div class="chart" id="chart"></div>
+<h2>Facebook</h2><div class="soon" id="fb"><b>Not connected yet.</b> Facebook reach and likes per post will appear here once the Facebook page is connected.</div>
+<details><summary>How these numbers are worked out</summary><p>LinkedIn numbers come from the Uncompromized company page analytics (organic posts only). Impressions count every time a post was shown, so one person can be counted more than once; LinkedIn does not give unique reach per post here. Reactions are likes and other reactions. Engagement is reactions, comments and reposts divided by impressions. Numbers are a snapshot taken on the date shown below.</p></details>
+<footer id="foot"></footer>
+</div>
+<script>
+const fN=x=>x.toLocaleString('en-US'),fP=x=>(x*100).toFixed(1)+'%';
+let D=null,sortKey='date',sortDir=-1,days=90;
+const $=id=>document.getElementById(id);
+const fd=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit',timeZone:'UTC'});
+function el(t,txt,cls){const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+function kpi(c,n,cls){const d=el('div',null,'k'+(cls?' '+cls:''));d.append(el('div',c,'c'),el('div',n,'n'));return d}
+function render(){
+ const all=D.platforms.linkedin.posts;const end=new Date(D.updated);
+ let P=all;if(days){const cut=new Date(end);cut.setUTCDate(cut.getUTCDate()-days);const c=cut.toISOString().slice(0,10);P=all.filter(p=>p.date>=c)}
+ P=P.map(p=>({...p,eng:p.impressions?(p.reactions+p.comments+p.reposts)/p.impressions:0}));
+ const S=k=>P.reduce((s,p)=>s+p[k],0);
+ const imp=S('impressions'),re=S('reactions');
+ $('kpis').replaceChildren(kpi('TOTAL IMPRESSIONS',fN(imp),'hl'),kpi('POSTS',fN(P.length)),kpi('REACTIONS (LIKES)',fN(re)),kpi('COMMENTS',fN(S('comments'))),kpi('REPOSTS',fN(S('reposts'))),kpi('AVG PER POST',P.length?fN(Math.round(imp/P.length)):'0'));
+ $('cnt').textContent=P.length?P.length+' posts':'';
+ const b=[...P].sort((a,c)=>c.impressions-a.impressions)[0];
+ const be=$('best');be.replaceChildren();
+ if(b){$('bsub').textContent='most impressions in this period';be.append(el('div','BEST POST','t'),el('h3',b.text+(b.text.length>=85?'\u2026':'')));const r=el('div',null,'row');[[fN(b.impressions),'impressions'],[fN(b.reactions),'reactions'],[fN(b.comments),'comments'],[fN(b.reposts),'reposts'],[fd(b.date),'posted']].forEach(([n,l])=>{const d=el('div');d.append(el('b',n),el('span',l));r.append(d)});be.append(r)}else{be.textContent='No posts in this period.'}
+ const mx=Math.max(1,...P.map(p=>p.impressions));
+ const cols=[['text','Post'],['date','Posted'],['impressions','Impressions'],['reactions','Reactions'],['comments','Comments'],['reposts','Reposts'],['eng','Engagement']];
+ const th=$('tbl').tHead;th.replaceChildren();const hr=el('tr');cols.forEach(([k,l])=>{const e=el('th',l+(sortKey===k?(sortDir<0?' \u2193':' \u2191'):''));e.onclick=()=>{sortDir=sortKey===k?-sortDir:-1;sortKey=k;render()};hr.append(e)});th.append(hr);
+ P.sort((a,c)=>(a[sortKey]>c[sortKey]?1:-1)*sortDir);
+ const tb=$('tbl').tBodies[0];tb.replaceChildren();
+ P.forEach(p=>{const tr=el('tr');tr.append(el('td',p.text+(p.text.length>=85?'\u2026':'')),el('td',fd(p.date)));const a=el('td');const d=el('span',null,'rate');const i=el('i');const bb=el('b');bb.style.width=(p.impressions/mx*100)+'%';i.append(bb);d.append(i,document.createTextNode(fN(p.impressions)));a.append(d);tr.append(a,el('td',fN(p.reactions)),el('td',fN(p.comments)),el('td',fN(p.reposts)),el('td',fP(p.eng)));tb.append(tr)});
+ chart([...P].sort((a,c)=>a.date<c.date?-1:1));
+}
+function chart(d){const box=$('chart');box.replaceChildren();if(!d.length)return;const W=Math.max(280,box.clientWidth-24),H=210,b=28,t=18,pad=6;const mx=Math.max(...d.map(x=>x.impressions))||1;
+ const ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg');s.setAttribute('width',W);s.setAttribute('height',H);s.setAttribute('role','img');s.setAttribute('aria-label','Impressions per post over time');
+ const df=document.createElementNS(ns,'defs');df.innerHTML='<linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a3fc4"/><stop offset="1" stop-color="#3B1D6E"/></linearGradient>';s.append(df);
+ const bw=(W-pad*2)/d.length;const tip=el('div',null,'tip');
+ const mk=(n,a,txt)=>{const e=document.createElementNS(ns,n);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;s.append(e);return e};
+ d.forEach((p,i)=>{const h=(H-b-t)*p.impressions/mx,w=Math.max(3,Math.min(30,bw*.7)),x=pad+i*bw+(bw-w)/2;const rc=mk('rect',{x,y:H-b-h,width:w,height:Math.max(h,2),rx:Math.min(6,w/2),fill:'url(#gr)'});const show=()=>{tip.style.display='block';tip.style.left=Math.min(W-200,Math.max(0,x))+'px';tip.textContent=fd(p.date)+' \u00b7 '+fN(p.impressions)+' impressions'};rc.onmousemove=show;rc.onclick=show;rc.onmouseleave=()=>tip.style.display='none';
+  if(d.length<=12||i%Math.ceil(d.length/8)==0)mk('text',{x:x+w/2,y:H-8,'text-anchor':'middle','font-size':11,fill:'#7d7392'},fd(p.date))});
+ box.append(s,tip)}
+document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{days=+b.dataset.d;document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(D)render()});
+fetch('social.json?'+Date.now()).then(r=>r.json()).then(j=>{D=j;const l=j.platforms.linkedin;$('sub').textContent='LinkedIn \u00b7 '+l.page+' page \u00b7 '+l.followers+' followers';$('foot').textContent='Last updated '+new Date(j.updated).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})+'. Snapshot, not live.';render();addEventListener('resize',render)}).catch(()=>{$('foot').textContent='Could not load social.json'});
+</script></body></html>
