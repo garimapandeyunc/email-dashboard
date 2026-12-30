@@ -1,4 +1,110 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Email performance</title>
+<style>
+:root{--p:#3B1D6E;--p2:#6a3fc4;--o:#F97316;--bg:#faf8ff;--ink:#1d1230;--mut:#7d7392;--line:#ece6f7}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#efe6ff 0,transparent 60%),var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:1040px;margin:0 auto;padding:0 24px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:28px 0 0;gap:12px;flex-wrap:wrap}
+.brand{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--mut)}
+.seg{display:inline-flex;background:#fff;border-radius:999px;padding:3px;box-shadow:0 1px 2px rgba(59,29,110,.08),0 0 0 1px var(--line)}
+.seg button{border:0;background:none;font:inherit;font-size:13px;font-weight:500;color:var(--mut);padding:6px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--p);color:#fff}
+.hero{padding:72px 0 40px}
+.eyebrow{font-size:14px;font-weight:600;color:var(--o);letter-spacing:.04em;text-transform:uppercase;margin:0 0 14px}
+h1{margin:0;font-size:clamp(44px,8.2vw,88px);line-height:1.02;letter-spacing:-.035em;font-weight:700}
+h1 .g{background:linear-gradient(90deg,var(--p),var(--p2) 55%,var(--o));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(18px,2.4vw,24px);line-height:1.4;color:var(--mut);max-width:720px;margin:22px 0 0;letter-spacing:-.01em}
+.lede b{color:var(--ink);font-weight:600}
+.spot{margin:24px 0 8px;border-radius:28px;padding:40px;color:#fff;background:linear-gradient(135deg,#2c1352 0,var(--p) 45%,#7a43d6 100%);box-shadow:0 30px 60px -30px rgba(59,29,110,.55);position:relative;overflow:hidden}
+.spot:after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(249,115,22,.55),transparent 70%)}
+.spot .tag{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#d9c9ff}
+.spot h2{font-size:clamp(22px,3.4vw,34px);line-height:1.2;letter-spacing:-.02em;margin:10px 0 30px;max-width:640px;font-weight:650;position:relative;z-index:1}
+.sp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:24px;position:relative;z-index:1}
+.sp .n{font-size:clamp(36px,5vw,56px);font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.sp .c{font-size:13px;color:#d9c9ff;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin:56px 0 24px}
+.st{padding:8px 24px 8px 0}.st+.st{border-left:1px solid var(--line);padding-left:24px}
+.st .n{font-size:clamp(32px,4.4vw,48px);font-weight:700;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.st .c{font-size:13px;color:var(--mut);margin-top:4px}
+h3{font-size:28px;letter-spacing:-.025em;margin:72px 0 6px;font-weight:700}
+.sub{color:var(--mut);margin:0 0 20px;font-size:15px}
+.panel{background:#fff;border-radius:24px;box-shadow:0 1px 2px rgba(59,29,110,.06),0 12px 32px -16px rgba(59,29,110,.18);padding:8px 8px 4px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;min-width:720px}
+th{font-size:12px;font-weight:600;color:var(--mut);text-align:right;padding:14px 16px 10px;cursor:pointer;white-space:nowrap;user-select:none}
+th:first-child,td:first-child{text-align:left;width:38%}
+td{padding:16px;text-align:right;border-top:1px solid var(--line);font-size:15px;white-space:nowrap}
+td:first-child{white-space:normal;font-weight:550;letter-spacing:-.01em;line-height:1.3}
+tr.low td{opacity:.45}
+.bar{display:inline-flex;align-items:center;gap:10px;justify-content:flex-end}
+.bar i{display:block;width:64px;height:6px;border-radius:99px;background:var(--line);position:relative;overflow:hidden}
+.bar i b{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--p),var(--p2))}
+.bar.o i b{background:linear-gradient(90deg,var(--o),#fbab5e)}
+.note{color:var(--mut);font-size:13px;margin:14px 4px 0}
+.chart{background:#fff;border-radius:24px;box-shadow:0 1px 2px rgba(59,29,110,.06),0 12px 32px -16px rgba(59,29,110,.18);padding:24px 16px 8px;position:relative}
+.tip{position:absolute;top:10px;background:var(--ink);color:#fff;padding:6px 10px;border-radius:10px;font-size:12px;display:none;pointer-events:none;white-space:nowrap}
+.warn{margin:40px 0 0;background:#fff4ea;border-radius:20px;padding:18px 22px;color:#7a3b08;font-size:15px;line-height:1.5}
+.warn b{color:#5d2a03}
+details{margin:48px 0 0;color:var(--mut);font-size:14px}summary{cursor:pointer;font-weight:600;color:var(--ink)}
+footer{padding:40px 0 64px;color:var(--mut);font-size:13px}
+@media(max-width:640px){.spot{padding:28px;border-radius:22px}.hero{padding-top:48px}.st{padding-right:12px}.st+.st{padding-left:14px}}
+</style></head><body>
+<div class="w">
+<div class="top"><div class="brand">UNCOMPROMIZED · EMAIL</div><div class="seg" id="seg" role="group" aria-label="Period"><button data-d="7">7 days</button><button data-d="30" aria-pressed="true">30 days</button><button data-d="0">All</button></div></div>
+<section class="hero"><p class="eyebrow" id="eye">&nbsp;</p><h1 id="h1">&nbsp;</h1><p class="lede" id="lede"></p></section>
+<section class="spot" id="spot" hidden><div class="tag">Top campaign</div><h2 id="sname"></h2><div class="sp" id="sp"></div></section>
+<section class="stats" id="stats"></section>
+<h3>Every campaign</h3><p class="sub">Click a column to sort. Campaigns under 100 sends are dimmed because their rates swing too much to trust.</p>
+<div class="panel"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+<h3>Sending activity</h3><p class="sub">Emails sent each day.</p>
+<div class="chart" id="chart"></div>
+<div class="warn" id="warn" hidden><b>Take the click rate with care.</b> When clicks come close to opens on a big send, security scanners and link checkers are probably following the links, not people. Treat clicks as an upper limit until real clicks and demo bookings are matched in GoHighLevel.</div>
+<details><summary>How these numbers are worked out</summary><p>Source: SMTP2GO activity for the sender "uncmarketing" (GHL Outreach). Other senders such as the partner portal and alerts are left out. A campaign is a subject line. Each recipient is counted once, at their latest status, and opened includes clicked. Unsubscribes are not in this report. No recipient addresses are stored here.</p></details>
+<footer id="foot"></footer>
+</div>
+<script>
+const fN=x=>x.toLocaleString('en-US'),fP=x=>(x*100).toFixed(1)+'%',fP0=x=>Math.round(x*100)+'%';
+const K=['sent','delivered','opened','clicked','bounced','rejected'];let DATA=null,sortKey='sent',sortDir=-1,days=30;
+const $=id=>document.getElementById(id);
+const fd=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+function el(t,txt,cls){const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+function stat(n,c,cls){const d=el('div',null,cls);d.append(el('div',n,'n'),el('div',c,'c'));return d}
+function render(){
+ let rows=DATA.rows;const max=rows.reduce((m,r)=>r.date>m?r.date:m,'');
+ let from='';if(days){const cut=new Date(max+'T00:00:00Z');cut.setUTCDate(cut.getUTCDate()-days+1);from=cut.toISOString().slice(0,10);rows=rows.filter(r=>r.date>=from)}
+ const m=new Map();for(const r of rows){let o=m.get(r.campaign);if(!o){o={campaign:r.campaign,first:r.date,last:r.date};K.forEach(k=>o[k]=0);m.set(r.campaign,o)}K.forEach(k=>o[k]+=+r[k]);if(r.date<o.first)o.first=r.date;if(r.date>o.last)o.last=r.date}
+ const C=[...m.values()].map(o=>({...o,open:o.delivered?o.opened/o.delivered:0,click:o.delivered?o.clicked/o.delivered:0,bounce:o.sent?o.bounced/o.sent:0}));
+ const T={};K.forEach(k=>T[k]=C.reduce((s,c)=>s+c[k],0));
+ const op=T.delivered?T.opened/T.delivered:0,cl=T.delivered?T.clicked/T.delivered:0;
+ $('eye').textContent=days?('Last '+days+' days'):'All time';
+ const h=$('h1');h.replaceChildren(document.createTextNode(fN(T.sent)+' emails sent.'),document.createElement('br'));const g=el('span',fP0(op)+' opened.','g');h.append(g);
+ const big=[...C].sort((a,b)=>b.sent-a.sent)[0];
+ const L=$('lede');L.replaceChildren();
+ if(big){L.append(document.createTextNode(C.length+' campaign'+(C.length>1?'s':'')+' went out. The biggest, '),el('b','“'+big.campaign+'”'),document.createTextNode(', reached '+fN(big.sent)+' people.'))}else L.textContent='No campaigns in this period.';
+ const sp=$('spot');sp.hidden=!big;
+ if(big){$('sname').textContent=big.campaign;const s=$('sp');s.replaceChildren(stat(fN(big.sent),'sent'),stat(fP(big.open),'opened'),stat(fP(big.click),'clicked'),stat(fP(big.bounce),'bounced'))}
+ const st=$('stats');st.replaceChildren(stat(fN(C.length),'campaigns','st'),stat(fP(T.sent?T.delivered/T.sent:0),'delivered','st'),stat(fP(op),'open rate','st'),stat(fP(cl),'click rate','st'),stat(fP(T.sent?T.bounced/T.sent:0),'bounce rate','st'));
+ $('warn').hidden=!C.some(c=>c.sent>=100&&c.opened>0&&c.clicked/c.opened>0.5);
+ const cols=[['campaign','Campaign'],['sent','Sent'],['open','Opened'],['click','Clicked'],['bounce','Bounced'],['last','Last send']];
+ const th=$('tbl').tHead;th.replaceChildren();const hr=el('tr');cols.forEach(([key,l])=>{const e=el('th',l+(sortKey===key?(sortDir<0?' ↓':' ↑'):''));e.onclick=()=>{sortDir=sortKey===key?-sortDir:-1;sortKey=key;render()};hr.append(e)});th.append(hr);
+ C.sort((a,b)=>(a[sortKey]>b[sortKey]?1:-1)*sortDir);
+ const tb=$('tbl').tBodies[0];tb.replaceChildren();
+ const bar=(v,cls)=>{const d=el('span',null,'bar '+(cls||''));const i=el('i');const b=el('b');b.style.width=Math.min(100,v*100)+'%';i.append(b);d.append(i,document.createTextNode(fP(v)));return d};
+ C.forEach(c=>{const tr=el('tr');if(c.sent<100)tr.className='low';tr.append(el('td',c.campaign),el('td',fN(c.sent)));const a=el('td');a.append(bar(c.open));const b=el('td');b.append(bar(c.click,'o'));tr.append(a,b,el('td',fP(c.bounce)),el('td',fd(c.last)));tb.append(tr)});
+ const dm=new Map();rows.forEach(r=>dm.set(r.date,(dm.get(r.date)||0)+ +r.sent));chart([...dm].sort());
+}
+function chart(d){const box=$('chart');box.replaceChildren();if(!d.length)return;const W=Math.max(280,box.clientWidth-32),H=240,b=30,t=24,pad=8;const mx=Math.max(...d.map(x=>x[1]))||1;
+ const ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg');s.setAttribute('width',W);s.setAttribute('height',H);s.setAttribute('role','img');s.setAttribute('aria-label','Emails sent per day: '+d.map(x=>fd(x[0])+' '+x[1]).join(', '));
+ const df=document.createElementNS(ns,'defs');df.innerHTML='<linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a3fc4"/><stop offset="1" stop-color="#3B1D6E"/></linearGradient>';s.append(df);
+ const bw=(W-pad*2)/d.length;const tip=el('div',null,'tip');
+ const mk=(n,a,txt)=>{const e=document.createElementNS(ns,n);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;s.append(e);return e};
+ d.forEach(([day,v],i)=>{const h=(H-b-t)*v/mx,w=Math.min(48,bw*.6),x=pad+i*bw+(bw-w)/2;const rc=mk('rect',{x,y:H-b-h,width:w,height:Math.max(h,3),rx:Math.min(10,w/2),fill:'url(#gr)'});const show=()=>{tip.style.display='block';tip.style.left=Math.min(W-120,Math.max(0,x))+'px';tip.textContent=fd(day)+' · '+fN(v)+' sent'};rc.onmousemove=show;rc.onclick=show;rc.onmouseleave=()=>tip.style.display='none';
+  mk('text',{x:x+w/2,y:H-b-h-7,'text-anchor':'middle','font-size':12,'font-weight':600,fill:'#1d1230'},fN(v));if(d.length<=14||i%Math.ceil(d.length/10)==0)mk('text',{x:x+w/2,y:H-8,'text-anchor':'middle','font-size':12,fill:'#7d7392'},fd(day))});
+ box.append(s,tip)}
+document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{days=+b.dataset.d;document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(DATA)render()});
+fetch('data.json?'+Date.now()).then(r=>r.json()).then(j=>{DATA=j;const u=new Date(j.updated);$('foot').textContent='Source: '+j.source+'. Last updated '+u.toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})+'.';render();addEventListener('resize',render)}).catch(()=>{$('foot').textContent='Could not load data.json'});
+</script></body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Email campaign performance</title>
 <style>
 :root{--p:#3B1D6E;--o:#F97316;--c:#F5F0FF;--m:#C4B8E0;--t:#241344}
